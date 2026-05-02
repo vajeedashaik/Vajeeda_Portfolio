@@ -734,3 +734,20 @@ img { max-width: 100%; display: block; }
 }
 .footer-link:hover { color: var(--mint); text-shadow: 0 0 8px var(--mint); }
 .footer-sep { color: var(--muted); font-size: 0.7rem; }
+
+/* ── Responsive ── */
+@media (max-width: 640px) {
+  .section-wrap { padding: 4rem 1.2rem; }
+  .hero-name { letter-spacing: 1px; }
+  .hero-chips { flex-direction: column; align-items: center; }
+  .hero-ctas  { flex-direction: column; align-items: center; }
+  .skills-grid { grid-template-columns: 1fr; }
+  .section-title { font-size: 1.5rem; }
+  .mission-card { padding: 1.2rem 1rem; }
+  .stat-row { flex-direction: column; gap: 0.2rem; }
+  .stat-key { min-width: unset; }
+}
+
+@media (min-width: 641px) and (max-width: 1024px) {
+  .player-card { grid-template-columns: 220px 1fr; gap: 2rem; }
+}
