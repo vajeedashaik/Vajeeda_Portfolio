@@ -71,5 +71,20 @@ function initCardTilt() {
     });
   });
 }
-function initXPBars() {}       // implemented in Task 14
+function initXPBars() {
+  const fills = document.querySelectorAll('.xp-fill');
+  if (!fills.length) return;
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      const fill = entry.target;
+      fill.style.width = `${fill.dataset.width}%`;
+      observer.unobserve(fill);
+    });
+  }, { threshold: 0.5 });
+  fills.forEach(fill => {
+    fill.style.width = '0%';
+    observer.observe(fill);
+  });
+}
 function initNav() {}          // implemented in Task 15
