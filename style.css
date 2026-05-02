@@ -33,9 +33,27 @@ ul { list-style: none; }
 img { max-width: 100%; display: block; }
 
 /* ── Section wrappers ── */
-.section-wrap { padding: 6rem 2rem; }
+.section-wrap {
+  padding: 6rem 2rem;
+  position: relative;
+  background-image:
+    repeating-linear-gradient(0deg, transparent, transparent 15px, rgba(123,47,255,0.05) 16px),
+    repeating-linear-gradient(90deg, transparent, transparent 15px, rgba(123,47,255,0.05) 16px);
+}
 .section-wrap--alt {
-  background: linear-gradient(180deg, transparent, rgba(123,47,255,0.03), transparent);
+  background-image:
+    linear-gradient(180deg, transparent, rgba(123,47,255,0.03), transparent),
+    repeating-linear-gradient(0deg, transparent, transparent 15px, rgba(123,47,255,0.05) 16px),
+    repeating-linear-gradient(90deg, transparent, transparent 15px, rgba(123,47,255,0.05) 16px);
+}
+.section-wrap::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg, transparent, transparent 3px, rgba(0,0,0,0.18) 4px
+  );
+  pointer-events: none;
 }
 .section {
   max-width: 1100px;
@@ -742,6 +760,13 @@ img { max-width: 100%; display: block; }
 }
 .footer-link:hover { color: var(--mint); text-shadow: 0 0 8px var(--mint); }
 .footer-sep { color: var(--muted); font-size: 0.7rem; }
+
+/* ── Pixel grid utility (for non-section-wrap elements) ── */
+.pixel-grid-bg {
+  background-image:
+    repeating-linear-gradient(0deg, transparent, transparent 15px, rgba(123,47,255,0.05) 16px),
+    repeating-linear-gradient(90deg, transparent, transparent 15px, rgba(123,47,255,0.05) 16px);
+}
 
 /* ── Responsive ── */
 @media (max-width: 640px) {
