@@ -22,7 +22,20 @@ function initCursor() {
   });
 }
 
-function initTypewriter() {}   // implemented in Task 11
+function initTypewriter() {
+  const el = document.getElementById('typewriter');
+  if (!el) return;
+  const text = 'Full-Stack & AI Engineer';
+  let i = 0;
+  function type() {
+    if (i < text.length) {
+      el.textContent += text[i];
+      i++;
+      setTimeout(type, 80);
+    }
+  }
+  setTimeout(type, 600);
+}
 function initScrollReveal() {} // implemented in Task 12
 function initCardTilt() {}     // implemented in Task 13
 function initXPBars() {}       // implemented in Task 14
