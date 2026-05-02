@@ -36,7 +36,22 @@ function initTypewriter() {
   }
   setTimeout(type, 600);
 }
-function initScrollReveal() {} // implemented in Task 12
+function initScrollReveal() {
+  const elements = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      const siblings = Array.from(
+        entry.target.parentElement.querySelectorAll('.reveal')
+      );
+      const order = siblings.indexOf(entry.target);
+      entry.target.style.transitionDelay = `${order * 0.1}s`;
+      entry.target.classList.add('revealed');
+      observer.unobserve(entry.target);
+    });
+  }, { threshold: 0.15 });
+  elements.forEach(el => observer.observe(el));
+}
 function initCardTilt() {}     // implemented in Task 13
 function initXPBars() {}       // implemented in Task 14
 function initNav() {}          // implemented in Task 15
