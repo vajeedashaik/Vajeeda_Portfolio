@@ -19,8 +19,14 @@ body {
   background: var(--bg);
   color: var(--text);
   font-family: var(--font-body);
-  cursor: none;
   overflow-x: hidden;
+}
+
+@media (pointer: fine) {
+  body { cursor: none; }
+}
+@media (pointer: coarse) {
+  .cursor { display: none; }
 }
 a { text-decoration: none; color: inherit; }
 ul { list-style: none; }
@@ -81,7 +87,7 @@ img { max-width: 100%; display: block; }
   box-shadow: 0 0 10px var(--purple), 0 0 20px rgba(123,47,255,0.4);
   pointer-events: none;
   z-index: 9999;
-  transform: translate(-50%, -50%);
+  transform: translate(-200vw, -200vh);
   transition: background 0.2s, box-shadow 0.2s, width 0.15s, height 0.15s;
   will-change: transform;
 }
