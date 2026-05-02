@@ -42,17 +42,18 @@ img { max-width: 100%; display: block; }
   margin: 0 auto;
 }
 .section-label {
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
+  font-family: var(--font-display);
+  font-size: 0.55rem;
   color: var(--muted);
-  letter-spacing: 4px;
+  letter-spacing: 2px;
   text-transform: uppercase;
   margin-bottom: 0.5rem;
+  line-height: 1.8;
 }
 .section-title {
   font-family: var(--font-display);
-  font-size: clamp(1.5rem, 4vw, 2.5rem);
-  font-weight: 900;
+  font-size: clamp(1rem, 2.5vw, 1.6rem);
+  line-height: 1.8;
   color: var(--text);
   margin-bottom: 3rem;
 }
@@ -118,8 +119,7 @@ img { max-width: 100%; display: block; }
 }
 .nav-logo {
   font-family: var(--font-display);
-  font-size: 1.4rem;
-  font-weight: 900;
+  font-size: 0.85rem;
   color: var(--purple);
   text-shadow: 0 0 20px var(--purple);
   letter-spacing: 2px;
@@ -129,10 +129,10 @@ img { max-width: 100%; display: block; }
   gap: 2rem;
 }
 .nav-links a {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-family: var(--font-display);
+  font-size: 0.5rem;
   color: var(--muted);
-  letter-spacing: 1px;
+  letter-spacing: 0;
   transition: color 0.2s;
 }
 .nav-links a:hover,
@@ -244,10 +244,9 @@ img { max-width: 100%; display: block; }
 }
 .hero-name {
   font-family: var(--font-display);
-  font-size: clamp(3rem, 10vw, 7rem);
-  font-weight: 900;
-  letter-spacing: 4px;
-  line-height: 1;
+  font-size: clamp(1.8rem, 5vw, 4rem);
+  letter-spacing: 2px;
+  line-height: 1.8;
   background: linear-gradient(135deg, var(--text) 60%, var(--purple));
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -278,7 +277,7 @@ img { max-width: 100%; display: block; }
 }
 .chip {
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: 0.55rem;
   padding: 0.4rem 1rem;
   border-radius: 999px;
   background: var(--surface);
@@ -294,11 +293,10 @@ img { max-width: 100%; display: block; }
   margin-bottom: 4rem;
 }
 .btn {
-  font-family: var(--font-mono);
-  font-size: 0.8rem;
+  font-family: var(--font-display);
+  font-size: 0.5rem;
   padding: 0.7rem 1.8rem;
-  border-radius: 8px;
-  letter-spacing: 1px;
+  letter-spacing: 0;
   transition: transform 0.2s, box-shadow 0.2s;
   cursor: none;
 }
@@ -353,12 +351,13 @@ img { max-width: 100%; display: block; }
   box-shadow: 0 0 20px rgba(123,47,255,0.05);
 }
 .skill-cat-label {
-  font-family: var(--font-mono);
-  font-size: 0.65rem;
+  font-family: var(--font-display);
+  font-size: 0.5rem;
   color: var(--purple);
-  letter-spacing: 3px;
+  letter-spacing: 1px;
   text-transform: uppercase;
   margin-bottom: 1rem;
+  line-height: 1.8;
 }
 .hex-row {
   display: flex;
@@ -366,14 +365,15 @@ img { max-width: 100%; display: block; }
   gap: 0.5rem;
 }
 .hex {
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
+  font-family: var(--font-display);
+  font-size: 0.45rem;
   color: var(--mint);
   background: rgba(0,255,178,0.05);
   border: 1px solid rgba(0,255,178,0.25);
   padding: 0.4rem 0.8rem;
   border-radius: 6px;
   cursor: default;
+  line-height: 1.8;
   transition: box-shadow 0.3s, border-color 0.3s, color 0.3s;
 }
 .hex:hover {
@@ -416,8 +416,8 @@ img { max-width: 100%; display: block; }
 }
 .mission-title {
   font-family: var(--font-display);
-  font-size: 1.2rem;
-  font-weight: 700;
+  font-size: 0.75rem;
+  line-height: 1.8;
   margin-bottom: 0.25rem;
 }
 .mission-org {
@@ -465,11 +465,11 @@ img { max-width: 100%; display: block; }
 .project-badge { font-size: 2rem; margin-bottom: 0.8rem; }
 .project-tag {
   display: inline-block;
-  font-family: var(--font-mono);
-  font-size: 0.6rem;
+  font-family: var(--font-display);
+  font-size: 0.45rem;
   padding: 0.2rem 0.6rem;
   border-radius: 4px;
-  letter-spacing: 1px;
+  letter-spacing: 0;
   margin-bottom: 0.8rem;
 }
 .tag--pink   { background: rgba(255,62,108,0.12); color: var(--pink);   border: 1px solid rgba(255,62,108,0.3); }
@@ -477,8 +477,8 @@ img { max-width: 100%; display: block; }
 .tag--purple { background: rgba(123,47,255,0.12); color: var(--purple); border: 1px solid rgba(123,47,255,0.3); }
 .project-name {
   font-family: var(--font-display);
-  font-size: 1.1rem;
-  font-weight: 700;
+  font-size: 0.7rem;
+  line-height: 1.8;
   margin-bottom: 0.5rem;
 }
 .project-desc {
@@ -504,13 +504,14 @@ img { max-width: 100%; display: block; }
 }
 .project-tech { display: flex; flex-wrap: wrap; gap: 0.4rem; }
 .tech-tag {
-  font-family: var(--font-mono);
-  font-size: 0.6rem;
+  font-family: var(--font-display);
+  font-size: 0.45rem;
   color: var(--muted);
   background: rgba(90,90,122,0.15);
-  padding: 0.2rem 0.5rem;
+  padding: 0.3rem 0.6rem;
   border-radius: 4px;
   border: 1px solid rgba(90,90,122,0.3);
+  line-height: 1.8;
 }
 
 @media (max-width: 640px) {
@@ -534,17 +535,17 @@ img { max-width: 100%; display: block; }
 .tourney-rank { font-size: 2rem; flex-shrink: 0; line-height: 1; margin-top: 0.1rem; }
 .tourney-title {
   font-family: var(--font-display);
-  font-size: 1rem;
-  font-weight: 700;
+  font-size: 0.65rem;
+  line-height: 1.8;
   margin-bottom: 0.4rem;
 }
 .tourney-badge {
   display: inline-block;
-  font-family: var(--font-mono);
-  font-size: 0.6rem;
+  font-family: var(--font-display);
+  font-size: 0.45rem;
   padding: 0.15rem 0.6rem;
   border-radius: 4px;
-  letter-spacing: 1px;
+  letter-spacing: 0;
   margin-bottom: 0.5rem;
 }
 .badge--gold   { background: rgba(255,215,0,0.12);  color: #FFD700; border: 1px solid rgba(255,215,0,0.3); }
@@ -742,7 +743,7 @@ img { max-width: 100%; display: block; }
   .hero-chips { flex-direction: column; align-items: center; }
   .hero-ctas  { flex-direction: column; align-items: center; }
   .skills-grid { grid-template-columns: 1fr; }
-  .section-title { font-size: 1.5rem; }
+  .section-title { font-size: 0.85rem; }
   .mission-card { padding: 1.2rem 1rem; }
   .stat-row { flex-direction: column; gap: 0.2rem; }
   .stat-key { min-width: unset; }
