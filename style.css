@@ -503,7 +503,7 @@ img { max-width: 100%; display: block; }
   background: rgba(0,255,178,0.06);
   padding: 0.2rem 0.5rem;
   border-radius: 0;
-  border: 1px solid rgba(0,255,178,0.15);
+  border: 2px solid rgba(0,255,178,0.25);
 }
 .project-tech { display: flex; flex-wrap: wrap; gap: 0.4rem; }
 .tech-tag {
@@ -553,9 +553,9 @@ img { max-width: 100%; display: block; }
   letter-spacing: 0;
   margin-bottom: 0.5rem;
 }
-.badge--gold   { background: rgba(255,215,0,0.12);  color: #FFD700; border: 1px solid rgba(255,215,0,0.3); }
-.badge--silver { background: rgba(192,192,192,0.1); color: #C0C0C0; border: 1px solid rgba(192,192,192,0.3); }
-.badge--bronze { background: rgba(205,127,50,0.1);  color: #CD7F32; border: 1px solid rgba(205,127,50,0.3); }
+.badge--gold   { background: rgba(255,215,0,0.12);  color: #FFD700; border: 2px solid rgba(255,215,0,0.4); }
+.badge--silver { background: rgba(192,192,192,0.1); color: #C0C0C0; border: 2px solid rgba(192,192,192,0.35); }
+.badge--bronze { background: rgba(205,127,50,0.1);  color: #CD7F32; border: 2px solid rgba(205,127,50,0.35); }
 .tourney-desc { font-size: 0.83rem; color: var(--muted); line-height: 1.6; }
 
 @media (max-width: 640px) {
