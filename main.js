@@ -55,6 +55,7 @@ function initScrollReveal() {
 function initCardTilt() {
   document.querySelectorAll('[data-tilt]').forEach(card => {
     card.addEventListener('mousemove', e => {
+      if (!card.classList.contains('revealed')) return;
       const rect = card.getBoundingClientRect();
       const cx = rect.left + rect.width  / 2;
       const cy = rect.top  + rect.height / 2;
@@ -94,11 +95,13 @@ function initNav() {
   const sectionObserver = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
       if (!entry.isIntersecting) return;
-      navLinks.forEach(a => a.classList.remove('active'));
       const active = document.querySelector(
         `.nav-links a[data-section="${entry.target.id}"]`
       );
-      if (active) active.classList.add('active');
+      if (active) {
+        navLinks.forEach(a => a.classList.remove('active'));
+        active.classList.add('active');
+      }
     });
   }, { rootMargin: '-40% 0px -55% 0px' });
 
