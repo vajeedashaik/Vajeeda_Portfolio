@@ -36,6 +36,8 @@ img { max-width: 100%; display: block; }
 .section-wrap {
   padding: 6rem 2rem;
   position: relative;
+  isolation: isolate;
+  z-index: 0;
   background-image:
     repeating-linear-gradient(0deg, transparent, transparent 15px, rgba(123,47,255,0.05) 16px),
     repeating-linear-gradient(90deg, transparent, transparent 15px, rgba(123,47,255,0.05) 16px);
@@ -50,8 +52,9 @@ img { max-width: 100%; display: block; }
   content: '';
   position: absolute;
   inset: 0;
+  z-index: -1;
   background: repeating-linear-gradient(
-    0deg, transparent, transparent 3px, rgba(0,0,0,0.18) 4px
+    0deg, transparent, transparent 3px, rgba(0,0,0,0.04) 4px
   );
   pointer-events: none;
 }
