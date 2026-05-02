@@ -87,4 +87,36 @@ function initXPBars() {
     observer.observe(fill);
   });
 }
-function initNav() {}          // implemented in Task 15
+function initNav() {
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a[data-section]');
+
+  const sectionObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      navLinks.forEach(a => a.classList.remove('active'));
+      const active = document.querySelector(
+        `.nav-links a[data-section="${entry.target.id}"]`
+      );
+      if (active) active.classList.add('active');
+    });
+  }, { rootMargin: '-40% 0px -55% 0px' });
+
+  sections.forEach(s => sectionObserver.observe(s));
+
+  const hamburger  = document.getElementById('hamburger');
+  const navLinksEl = document.getElementById('nav-links');
+
+  if (hamburger && navLinksEl) {
+    hamburger.addEventListener('click', () => {
+      hamburger.classList.toggle('open');
+      navLinksEl.classList.toggle('open');
+    });
+    navLinksEl.querySelectorAll('a').forEach(a => {
+      a.addEventListener('click', () => {
+        hamburger.classList.remove('open');
+        navLinksEl.classList.remove('open');
+      });
+    });
+  }
+}
