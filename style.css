@@ -7,9 +7,9 @@
   --pink:    #FF3E6C;
   --text:    #E8E8FF;
   --muted:   #5A5A7A;
-  --font-display: 'Space Grotesk', sans-serif;
+  --font-display: 'Press Start 2P', monospace;
   --font-mono:    'JetBrains Mono', monospace;
-  --font-body:    'Inter', sans-serif;
+  --font-body:    'JetBrains Mono', monospace;
 }
 
 /* ── Reset ── */
