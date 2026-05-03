@@ -139,7 +139,13 @@ function initPixelSprites() {
     canvas.height = window.innerHeight;
   }
   resize();
-  window.addEventListener('resize', resize);
+  window.addEventListener('resize', () => {
+    resize();
+    entities.forEach(e => {
+      e.x = Math.random() * canvas.width;
+      e.y = Math.random() * canvas.height;
+    });
+  });
 
   const SPRITES = {
     invader: {
@@ -202,10 +208,10 @@ function initPixelSprites() {
   function drawSprite(x, y, spriteKey, scale, opacity) {
     const s = SPRITES[spriteKey];
     ctx.globalAlpha = opacity;
+    ctx.fillStyle = s.color;
     s.pixels.forEach((row, ry) => {
       row.forEach((cell, rx) => {
         if (cell) {
-          ctx.fillStyle = s.color;
           ctx.fillRect(Math.round(x + rx * scale), Math.round(y + ry * scale), scale, scale);
         }
       });
@@ -214,7 +220,8 @@ function initPixelSprites() {
   }
 
   function loop() {
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    const w = canvas.width, h = canvas.height;
+    ctx.clearRect(0, 0, w, h);
     entities.forEach(e => {
       const dx = e.x - mouse.x, dy = e.y - mouse.y;
       const dist = Math.sqrt(dx*dx + dy*dy);
@@ -226,10 +233,10 @@ function initPixelSprites() {
       e.vy *= 0.97;
       e.x += e.vx;
       e.y += e.vy;
-      if (e.x < -20) e.x = canvas.width + 20;
-      if (e.x > canvas.width + 20) e.x = -20;
-      if (e.y < -20) e.y = canvas.height + 20;
-      if (e.y > canvas.height + 20) e.y = -20;
+      if (e.x < -20) e.x = w + 20;
+      if (e.x > w + 20) e.x = -20;
+      if (e.y < -20) e.y = h + 20;
+      if (e.y > h + 20) e.y = -20;
       drawSprite(e.x, e.y, e.sprite, e.scale, e.opacity);
     });
     requestAnimationFrame(loop);
