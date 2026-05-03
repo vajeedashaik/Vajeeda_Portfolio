@@ -787,3 +787,66 @@ img { max-width: 100%; display: block; }
 @media (min-width: 641px) and (max-width: 1024px) {
   .player-card { grid-template-columns: 220px 1fr; gap: 2rem; }
 }
+
+/* ── Gift Box ── */
+.gift-box {
+  position: fixed;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3rem;
+  text-decoration: none;
+  cursor: pointer;
+  animation: giftDrift 14s ease-in-out infinite;
+  will-change: transform;
+  top: 20%;
+  left: 10%;
+  filter: drop-shadow(0 0 8px var(--mint));
+  transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+.gift-box:hover {
+  animation-play-state: paused;
+  transform: scale(1.2) rotate(-5deg) !important;
+  filter: drop-shadow(0 0 18px var(--mint)) drop-shadow(0 0 32px var(--purple));
+}
+
+.gift-emoji {
+  font-size: 2.5rem;
+  display: block;
+  animation: giftBob 2s ease-in-out infinite;
+}
+
+.gift-label {
+  font-family: var(--font-display);
+  font-size: 0.45rem;
+  color: var(--mint);
+  letter-spacing: 0.1em;
+  text-shadow: 0 0 8px var(--mint);
+  border: 1px solid var(--mint);
+  padding: 0.2rem 0.4rem;
+  background: rgba(0,255,178,0.08);
+}
+
+@keyframes giftDrift {
+  0%   { top: 20%; left: 10%; }
+  12%  { top: 65%; left: 75%; }
+  25%  { top: 15%; left: 55%; }
+  38%  { top: 70%; left: 20%; }
+  50%  { top: 30%; left: 80%; }
+  63%  { top: 75%; left: 45%; }
+  75%  { top: 10%; left: 30%; }
+  88%  { top: 55%; left: 60%; }
+  100% { top: 20%; left: 10%; }
+}
+
+@keyframes giftBob {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-6px); }
+}
+
+@media (max-width: 640px) {
+  .gift-emoji { font-size: 2rem; }
+  .gift-label { font-size: 0.4rem; }
+}
