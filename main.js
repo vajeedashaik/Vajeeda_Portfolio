@@ -5,6 +5,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initCardTilt();
   initXPBars();
   initNav();
+  initPixelSprites();
 });
 
 function initCursor() {
@@ -122,4 +123,116 @@ function initNav() {
       });
     });
   }
+}
+
+function initPixelSprites() {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  const canvas = document.createElement('canvas');
+  canvas.id = 'pixel-sprites';
+  canvas.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;image-rendering:pixelated';
+  document.body.appendChild(canvas);
+  const ctx = canvas.getContext('2d');
+
+  function resize() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  const SPRITES = {
+    invader: {
+      pixels: [
+        [0,1,0,1,0],
+        [1,1,1,1,1],
+        [1,0,1,0,1],
+        [0,1,1,1,0],
+        [1,0,0,0,1],
+      ],
+      color: '#7B2FFF'
+    },
+    star: {
+      pixels: [
+        [0,0,1,0,0],
+        [0,1,1,1,0],
+        [1,1,1,1,1],
+        [0,1,1,1,0],
+        [0,0,1,0,0],
+      ],
+      color: '#00FFB2'
+    },
+    heart: {
+      pixels: [
+        [0,1,0,1,0],
+        [1,1,1,1,1],
+        [1,1,1,1,1],
+        [0,1,1,1,0],
+        [0,0,1,0,0],
+      ],
+      color: '#FF3E6C'
+    },
+    coin: {
+      pixels: [
+        [0,1,1,1,0],
+        [1,0,0,0,1],
+        [1,0,1,0,1],
+        [1,0,0,0,1],
+        [0,1,1,1,0],
+      ],
+      color: '#FFD700'
+    }
+  };
+
+  const spriteKeys = Object.keys(SPRITES);
+
+  const entities = Array.from({ length: 25 }, () => ({
+    x: Math.random() * canvas.width,
+    y: Math.random() * canvas.height,
+    vx: (Math.random() - 0.5) * 0.4,
+    vy: (Math.random() - 0.5) * 0.4,
+    sprite: spriteKeys[Math.floor(Math.random() * spriteKeys.length)],
+    scale: Math.random() > 0.5 ? 2 : 3,
+    opacity: 0.12 + Math.random() * 0.18
+  }));
+
+  const mouse = { x: -999, y: -999 };
+  window.addEventListener('mousemove', e => { mouse.x = e.clientX; mouse.y = e.clientY; });
+
+  function drawSprite(x, y, spriteKey, scale, opacity) {
+    const s = SPRITES[spriteKey];
+    ctx.globalAlpha = opacity;
+    s.pixels.forEach((row, ry) => {
+      row.forEach((cell, rx) => {
+        if (cell) {
+          ctx.fillStyle = s.color;
+          ctx.fillRect(Math.round(x + rx * scale), Math.round(y + ry * scale), scale, scale);
+        }
+      });
+    });
+    ctx.globalAlpha = 1;
+  }
+
+  function loop() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    entities.forEach(e => {
+      const dx = e.x - mouse.x, dy = e.y - mouse.y;
+      const dist = Math.sqrt(dx*dx + dy*dy);
+      if (dist < 80 && dist > 0) {
+        e.vx += (dx / dist) * 0.5;
+        e.vy += (dy / dist) * 0.5;
+      }
+      e.vx *= 0.97;
+      e.vy *= 0.97;
+      e.x += e.vx;
+      e.y += e.vy;
+      if (e.x < -20) e.x = canvas.width + 20;
+      if (e.x > canvas.width + 20) e.x = -20;
+      if (e.y < -20) e.y = canvas.height + 20;
+      if (e.y > canvas.height + 20) e.y = -20;
+      drawSprite(e.x, e.y, e.sprite, e.scale, e.opacity);
+    });
+    requestAnimationFrame(loop);
+  }
+  loop();
 }
